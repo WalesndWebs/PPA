@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prodigy Portfolio Advisers - Expert Asset Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <style>
+        /* Page-specific styles matching FSDH Asset Management */
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--navy-900) 0%, #1e3a8a 50%, var(--navy-900) 100%);
+        }
+
+        .offerings-slider {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(30, 41, 59, 0.1);
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-text {
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        #animated-text {
+            display: inline-block;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        #animated-text.fade-out {
+            opacity: 0;
+        }
+
+        /* Offering Items Styling */
+        .offering-item.active {
+            border-color: var(--gold);
+            background: rgba(218, 165, 32, 0.05);
+        }
+
+        .offering-item {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+    <!-- Navigation -->
+    <nav style="background: white; border-bottom: 1px solid #e5e7eb; padding: 12px 0;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center;">
+            <!-- Logo Section -->
+            <div style="display: flex; align-items: center;">
+                <a href="ppa.html" style="display: flex; align-items: center; text-decoration: none;">
+                    <img src="attached_assets/blendBoard (5) (1)_prev_ui_1757115004311.png" alt="Prodigy Group" style="height: 24px; width: auto; margin-right: 8px;">
+                    <div style="display: flex; flex-direction: column;">
+                        <div style="color: #1f2937; font-weight: 600; font-size: 14px;">Prodigy Group</div>
+                        <div style="color: #daa520; font-size: 12px; font-weight: 600; letter-spacing: 0.5px;">ASSET MANAGEMENT</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Menu -->
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <a href="index.html" style="color: #daa520; text-decoration: none; font-size: 14px; font-weight: 500;">Home</a>
+                
+                <a href="whoweare.html" style="color: #374151; text-decoration: none; font-size: 14px;">Who we are</a>
+                
+                <!-- What we do Dropdown -->
+                <div style="position: relative; display: inline-block;" onmouseover="showDropdown(event)" onmouseout="hideDropdown(event)">
+                    <a href="#" style="color: #374151; text-decoration: none; font-size: 14px; display: flex; align-items: center;">
+                        What we do
+                        <i class="fas fa-chevron-down" style="margin-left: 4px; font-size: 10px;"></i>
+                    </a>
+                    
+                    <div class="dropdown-menu" style="position: absolute; top: 100%; left: 0; background: white; min-width: 180px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); border-radius: 6px; padding: 8px 0; margin-top: 8px; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 1000;">
+                        <a href="our-offerings.html" style="display: block; padding: 12px 20px; color: #374151; text-decoration: none; font-size: 14px; transition: background 0.2s;">Our Offerings</a>
+                        <a href="products.html" style="display: block; padding: 12px 20px; color: #374151; text-decoration: none; font-size: 14px; transition: background 0.2s;">Our Products</a>
+                    </div>
+                </div>
+                
+                <a href="#" style="color: #374151; text-decoration: none; font-size: 14px;">Resources</a>
+                <a href="#" style="color: #374151; text-decoration: none; font-size: 14px;">Blog</a>
+                <a href="contact-us.html" style="color: #374151; text-decoration: none; font-size: 14px;">Contact Us</a>
+                <button style="color: #374151; background: transparent; border: none; font-size: 16px; cursor: pointer;">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button style="background: #daa520; color: black; padding: 6px 16px; border-radius: 4px; font-size: 14px; font-weight: 500; border: none; cursor: pointer;">
+                    <i class="fas fa-calendar-check" style="margin-right: 4px;"></i>
+                    Schedule Consultation
+                </button>
+                <button style="color: #374151; padding: 6px 12px; border-radius: 4px; font-size: 14px; font-weight: 500; border: none; background: transparent; cursor: pointer;">
+                    <i class="fas fa-user" style="margin-right: 4px;"></i>
+                    Log in
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center justify-center text-white pt-20">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="mb-16">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-normal mb-6 hero-text leading-tight max-w-4xl mx-auto">
+                    If you'll let us, we can be your trusted
+                    <span id="animated-text" class="text-gold font-medium">wealth management</span>
+                    partner
+                </h1>
+                <p class="text-lg md:text-xl mb-12 opacity-90 max-w-3xl mx-auto leading-relaxed">
+                    We've been in the game for over a decade with a track record of success. Let us journey with you.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button
+                        class="bg-gold text-navy-900 px-12 py-4 rounded-lg font-semibold hover:bg-yellow-300 transition text-lg">
+                        <i class="fas fa-user-circle mr-2"></i>
+                        Log in
+                    </button>
+                    <button
+                        class="border-2 border-gold text-gold px-12 py-4 rounded-lg font-semibold hover:bg-gold hover:text-navy-900 transition text-lg">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Create an account
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="relative max-w-4xl mx-auto">
+                <div class="bg-black bg-opacity-30 rounded-lg p-8 backdrop-filter backdrop-blur-sm">
+                    <video 
+                        class="w-full aspect-video rounded-lg shadow-2xl"
+                        controls
+                        preload="metadata"
+                        poster=""
+                        style="background: linear-gradient(135deg, var(--navy-900) 0%, #1e3a8a 50%, var(--navy-900) 100%);">
+                        <source src="attached_assets/ppvide_1757171018799.mp4" type="video/mp4">
+                        <div class="aspect-video bg-gradient-to-br from-navy-900 to-blue-800 rounded-lg flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <i class="fas fa-play-circle text-6xl text-gold mb-4"></i>
+                                <p class="text-xl">Watch Our Story</p>
+                                <p class="text-sm opacity-75">Your browser doesn't support video playback</p>
+                            </div>
+                        </div>
+                    </video>
+                    <div class="text-center mt-4">
+                        <p class="text-lg text-white font-medium">Watch Our Story</p>
+                        <p class="text-sm text-blue-100 opacity-75">Building Wealth, Creating Futures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Offerings Section -->
+    <section class="offerings-slider py-32">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-24">
+                <h2 class="text-2xl md:text-3xl font-bold text-navy-900 mb-6">Our Offerings</h2>
+            </div>
+
+            <!-- Interactive Two-Column Offerings -->
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <!-- Left Column - Offerings List -->
+                <div class="space-y-6">
+                    <!-- Clickable Offerings -->
+                    <div class="space-y-4">
+                        <div class="offering-item cursor-pointer p-4 rounded-lg border-2 border-transparent hover:border-gold transition-all duration-300 active"
+                            data-offering="investment">
+                            <h4 class="text-lg font-semibold text-navy-900 mb-2">Investment Management</h4>
+                            <p class="text-gray-600 text-sm">
+                                Comprehensive investment solutions with strategic asset allocation and continuous
+                                portfolio monitoring for optimal growth and wealth creation.
+                            </p>
+                        </div>
+
+                        <div class="offering-item cursor-pointer p-4 rounded-lg border-2 border-transparent hover:border-gold transition-all duration-300"
+                            data-offering="commodity">
+                            <h4 class="text-lg font-semibold text-navy-900 mb-2">Commodity Funding</h4>
+                            <p class="text-gray-600 text-sm">
+                                Specialized funding solutions for commodity trading and agricultural investments with
+                                strategic market positioning and risk management.
+                            </p>
+                        </div>
+
+                        <div class="offering-item cursor-pointer p-4 rounded-lg border-2 border-transparent hover:border-gold transition-all duration-300"
+                            data-offering="collateral">
+                            <h4 class="text-lg font-semibold text-navy-900 mb-2">Collateral Lending</h4>
+                            <p class="text-gray-600 text-sm">
+                                Secure lending solutions backed by high-quality collateral, providing flexible financing
+                                options with competitive rates and terms.
+                            </p>
+                        </div>
+
+                        <div class="offering-item cursor-pointer p-4 rounded-lg border-2 border-transparent hover:border-gold transition-all duration-300"
+                            data-offering="advisory">
+                            <h4 class="text-lg font-semibold text-navy-900 mb-2">Bespoke Advisory</h4>
+                            <p class="text-gray-600 text-sm">
+                                Personalized financial guidance tailored to your unique circumstances and investment
+                                objectives with dedicated advisory support.
+                            </p>
+                        </div>
+
+                        <div class="offering-item cursor-pointer p-4 rounded-lg border-2 border-transparent hover:border-gold transition-all duration-300"
+                            data-offering="wealth">
+                            <h4 class="text-lg font-semibold text-navy-900 mb-2">Wealth Preservation</h4>
+                            <p class="text-gray-600 text-sm">
+                                Sophisticated strategies to protect and preserve your wealth across market cycles and
+                                economic conditions with long-term focus.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Dynamic Images -->
+                <div class="relative">
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
+                        <img id="dynamic-image"
+                            src="attached_assets/WhatsApp Image 2025-09-06 at 14.30.25_1757167898699.jpeg"
+                            alt="Investment Management" class="w-full h-full object-cover transition-all duration-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Products Section -->
+    <section class="bg-white py-32">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-24">
+                <h2 class="text-2xl md:text-3xl font-bold text-navy-900 mb-6">Our products</h2>
+            </div>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Prodigy Aura -->
+                <div id="prodigy-aura" class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-64"
+                        style="background: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-navy-900 mb-3">Prodigy Aura</h3>
+                        <div
+                            class="bg-gold text-navy-900 px-3 py-1 rounded-full text-sm font-semibold mb-4 inline-block">
+                            20% ROI
+                        </div>
+                        <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                            A <strong>Commodity-linked Note</strong> focusing on sustainable, cyclical, and
+                            growth-aligned agro commodities trading via licensed exchanges in Nigeria.
+                        </p>
+                        <div class="space-y-3">
+                            <button onclick="toggleProductDetails('aura')"
+                                class="bg-navy-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition w-full">
+                                Learn More <i class="fas fa-arrow-down ml-2"></i>
+                            </button>
+                            <a href="mailto:investment@prodigyportfolioadvisers.com?subject=Inquiry about Prodigy Aura"
+                                class="block text-center text-gold hover:text-navy-900 font-semibold">
+                                <i class="fas fa-envelope mr-2"></i>Contact Us
+                            </a>
+                        </div>
+
+                        <!-- Detailed Information (Hidden by default) -->
+                        <div id="aura-details" class="hidden mt-6 p-4 bg-gray-50 rounded-lg">
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Prodigy Aura represents a rare opportunity for investors to participate in a rapidly
+                                growing sector that is both ethically aligned and financially rewarding. By investing in
+                                this innovative product, you not only secure exposure to the robust fundamentals of agro
+                                commodities but also contribute to a more sustainable and equitable future.
+                            </p>
+                            <p class="text-sm text-gray-700 mt-3">
+                                <strong>Minimum ROI:</strong> 20%
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prodigy Genesis -->
+                <div id="prodigy-genesis" class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-64"
+                        style="background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-navy-900 mb-3">Prodigy Genesis</h3>
+                        <div
+                            class="bg-gold text-navy-900 px-3 py-1 rounded-full text-sm font-semibold mb-4 inline-block">
+                            30% ROI
+                        </div>
+                        <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                            A <strong>property development focused fund</strong> taking positions in transformative, mid
+                            to high-end real estate projects with short to medium term exit strategy.
+                        </p>
+                        <div class="space-y-3">
+                            <button onclick="toggleProductDetails('genesis')"
+                                class="bg-navy-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition w-full">
+                                Learn More <i class="fas fa-arrow-down ml-2"></i>
+                            </button>
+                            <a href="mailto:investment@prodigyportfolioadvisers.com?subject=Inquiry about Prodigy Genesis"
+                                class="block text-center text-gold hover:text-navy-900 font-semibold">
+                                <i class="fas fa-envelope mr-2"></i>Contact Us
+                            </a>
+                        </div>
+
+                        <!-- Detailed Information (Hidden by default) -->
+                        <div id="genesis-details" class="hidden mt-6 p-4 bg-gray-50 rounded-lg">
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Prodigy Genesis takes positions in transformative, forward-looking mid to high-end class
+                                real estate projects with a strategic focus on short to medium term exit horizons.
+                            </p>
+                            <p class="text-sm text-gray-700 mt-3">
+                                <strong>Lock-in Period:</strong> 12 months<br>
+                                <strong>ROI:</strong> 30% to investors
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prodigy Liquidity Fund -->
+                <div id="prodigy-liquidity-fund" class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-64 bg-cover bg-center"
+                        style="background-image: url('https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-navy-900 mb-3">Prodigy Liquidity Fund</h3>
+                        <div
+                            class="bg-gold text-navy-900 px-3 py-1 rounded-full text-sm font-semibold mb-4 inline-block">
+                            18% Return
+                        </div>
+                        <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                            To preserve capital and provide high liquidity with minimal risk, generating income through
+                            short-term, low-volatility instruments.
+                        </p>
+                        <div class="space-y-3">
+                            <button onclick="toggleProductDetails('liquidity')"
+                                class="bg-navy-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition w-full">
+                                Learn More <i class="fas fa-arrow-down ml-2"></i>
+                            </button>
+                            <a href="mailto:investment@prodigyportfolioadvisers.com?subject=Inquiry about Prodigy Liquidity Fund"
+                                class="block text-center text-gold hover:text-navy-900 font-semibold">
+                                <i class="fas fa-envelope mr-2"></i>Contact Us
+                            </a>
+                        </div>
+
+                        <!-- Detailed Information (Hidden by default) -->
+                        <div id="liquidity-details" class="hidden mt-6 p-4 bg-gray-50 rounded-lg">
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                <strong>Objective:</strong> To preserve capital and provide high liquidity with minimal
+                                risk, while generating income primarily through short-term, low-volatility instruments.
+                            </p>
+                            <p class="text-sm text-gray-700 mt-3">
+                                <strong>Ideal For:</strong> Emergency funds, near-term financial goals (1-3 years), or
+                                extremely risk-averse investors.<br>
+                                <strong>Return:</strong> 18%<br>
+                                <strong>Restrictions:</strong> No restrictions to entry or exit.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Testimonial Slider Section -->
+    <section class="bg-white py-32">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-2xl md:text-3xl font-bold text-navy-900 mb-6">What Our Clients Say</h2>
+                <p class="text-gray-600">Real experiences from real clients who trust us with their financial future</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Testimonial Slider Container -->
+                <div class="testimonial-slider overflow-hidden">
+                    <div class="testimonial-track flex transition-transform duration-500 ease-in-out">
+                        <!-- Testimonial 1 - Daniel Eghiebade -->
+                        <div class="testimonial-slide w-full flex-shrink-0">
+                            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                                <!-- Testimonial Content -->
+                                <div class="order-2 lg:order-1">
+                                    <div class="max-w-xl">
+                                        <p class="text-xl md:text-2xl text-gray-700 mb-8 leading-relaxed italic">
+                                            "My mum introduced me to Prodigy Portfolio Advisers to start my targeted savings and investments in the Nigerian stock market. I can safely say that their portfolio advisory services are transparent, simplified, and motivating. I can already envisage my future wealth. Thank you, Prodigy Portfolios"
+                                        </p>
+                                        <div class="text-navy-900 font-bold text-lg">
+                                            Daniel Eghiebade
+                                        </div>
+                                        <div class="text-gray-600 text-sm mt-2">
+                                            Student
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Professional Image -->
+                                <div class="order-1 lg:order-2">
+                                    <div class="relative">
+                                        <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-lg">
+                                            <img src="attached_assets/WhatsApp Image 2025-09-06 at 14.14.22 (1)_1757168270002.jpeg"
+                                                alt="Daniel Eghiebade" class="w-full h-full object-cover">
+                                        </div>
+                                        <!-- Decorative elements -->
+                                        <div class="absolute -top-6 -right-6 w-24 h-24 bg-gold rounded-full opacity-20"></div>
+                                        <div class="absolute -bottom-6 -left-6 w-16 h-16 bg-navy-900 rounded-full opacity-20"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Navigation -->
+                <div class="flex justify-center mt-8 space-x-2">
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gold transition-all duration-300" data-slide="0"></button>
+                    <!-- Add more dots when adding more testimonials -->
+                </div>
+
+                <!-- Slider Arrow Navigation -->
+                <button class="testimonial-prev absolute left-4 top-1/2 transform -translate-y-1/2 bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-all duration-300 opacity-50 cursor-not-allowed" disabled>
+                    <i class="fas fa-chevron-left text-navy-900"></i>
+                </button>
+                <button class="testimonial-next absolute right-4 top-1/2 transform -translate-y-1/2 bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-all duration-300 opacity-50 cursor-not-allowed" disabled>
+                    <i class="fas fa-chevron-right text-navy-900"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="offerings-slider py-32">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-24">
+                <h2 class="text-2xl md:text-3xl font-bold text-navy-900 mb-6">Frequently asked questions</h2>
+                <p class="text-base text-gray-600 leading-relaxed">If you can not find what you are looking for, email
+                    our support team; we will get back to you.</p>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <button class="w-full text-left flex justify-between items-center faq-toggle">
+                        <h3 class="text-lg font-semibold text-navy-900">What is Prodigy Aura and how does it work?</h3>
+                        <i class="fas fa-chevron-down text-gold"></i>
+                    </button>
+                    <div class="faq-content hidden mt-4">
+                        <p class="text-gray-600">Prodigy Aura is a Commodity-linked Note focused on sustainable agro
+                            commodities trading. It offers a minimum 20% ROI by investing in ethically aligned and
+                            cyclical agro commodities through licensed exchanges in Nigeria, combining financial returns
+                            with sustainable impact.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <button class="w-full text-left flex justify-between items-center faq-toggle">
+                        <h3 class="text-lg font-semibold text-navy-900">What is the lock-in period for Prodigy Genesis?
+                        </h3>
+                        <i class="fas fa-chevron-down text-gold"></i>
+                    </button>
+                    <div class="faq-content hidden mt-4">
+                        <p class="text-gray-600">Prodigy Genesis has a 12-month lock-in period. This property
+                            development focused fund targets transformative mid to high-end real estate projects with a
+                            30% ROI, utilizing a short to medium-term exit strategy for optimal returns.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <button class="w-full text-left flex justify-between items-center faq-toggle">
+                        <h3 class="text-lg font-semibold text-navy-900">Can I withdraw from Prodigy Liquidity Fund
+                            anytime?</h3>
+                        <i class="fas fa-chevron-down text-gold"></i>
+                    </button>
+                    <div class="faq-content hidden mt-4">
+                        <p class="text-gray-600">Yes, Prodigy Liquidity Fund has no restrictions to entry or exit. It's
+                            designed for high liquidity with minimal risk, offering 18% returns through short-term,
+                            low-volatility instruments. Perfect for emergency funds or near-term financial goals.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <button class="w-full text-left flex justify-between items-center faq-toggle">
+                        <h3 class="text-lg font-semibold text-navy-900">How do I get started with Prodigy Portfolio
+                            Advisers?</h3>
+                        <i class="fas fa-chevron-down text-gold"></i>
+                    </button>
+                    <div class="faq-content hidden mt-4">
+                        <p class="text-gray-600">Contact us at investment@prodigyportfolioadvisers.com to discuss which
+                            product best suits your investment goals. Our team will guide you through the application
+                            process and help you choose between Prodigy Aura, Genesis, or Liquidity Fund based on your
+                            risk tolerance and timeline.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="hero-gradient py-32 text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-normal mb-8 leading-tight">
+                    Ready to supercharge your <span class="text-gold font-medium">finance?</span>
+                </h2>
+                <p class="text-lg md:text-xl opacity-90 mb-12 leading-relaxed">
+                    Set all the best financial products for your business growth for free. Open the last current account
+                    you will ever need for your business.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button
+                        class="bg-gold text-navy-900 px-10 py-4 rounded-lg font-semibold hover:bg-yellow-300 transition text-lg">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Create an account
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="bg-black bg-opacity-20 rounded-xl p-8 backdrop-filter backdrop-blur-sm mt-12">
+                <div class="text-center">
+                    <p class="text-lg text-white mb-4">
+                        For inquiries, email: <a href="mailto:investment@prodigyportfolioadvisers.com"
+                            class="text-gold hover:text-yellow-300 font-semibold transition-colors">investment@prodigyportfolioadvisers.com</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <img src="attached_assets/blendBoard (5) (1)_prev_ui_1757115004311.png" alt="Prodigy Group"
+                            class="h-8 w-auto mr-3">
+                        <div class="text-gold text-2xl font-bold">Prodigy Portfolio Advisers</div>
+                    </div>
+                    <p class="text-blue-200 mb-4">Expert Asset Management</p>
+                    <p class="text-blue-200 text-sm">
+                        Professional wealth management services focused on growing and preserving your assets through
+                        strategic investment solutions.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2 text-sm">
+                        <a href="#" class="block text-blue-200 hover:text-gold">Investment Products</a>
+                        <a href="#" class="block text-blue-200 hover:text-gold">Portfolio Management</a>
+                        <a href="#" class="block text-blue-200 hover:text-gold">Advisory Services</a>
+                        <a href="#" class="block text-blue-200 hover:text-gold">Client Login</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <div class="space-y-2 text-sm text-blue-200">
+                        <p><i class="fas fa-phone mr-2"></i>+234 (0) 1 700 8900</p>
+                        <p><i class="fas fa-envelope mr-2"></i>investment@prodigyportfolioadvisers.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Lagos, Nigeria</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-blue-800 mt-8 pt-8 text-center text-sm text-blue-200">
+                <p>&copy; 2024 Prodigy Portfolio Advisers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Animated Text Slider
+        document.addEventListener('DOMContentLoaded', function () {
+            const animatedText = document.getElementById('animated-text');
+            const texts = ['wealth management', 'success', 'financial advisory'];
+            let currentIndex = 0;
+
+            function changeText() {
+                animatedText.classList.add('fade-out');
+
+                setTimeout(() => {
+                    currentIndex = (currentIndex + 1) % texts.length;
+                    animatedText.textContent = texts[currentIndex];
+                    animatedText.classList.remove('fade-out');
+                }, 250);
+            }
+
+            // Change text every 2.5 seconds
+            setInterval(changeText, 2500);
+
+            // Interactive Offerings Functionality
+            const offeringItems = document.querySelectorAll('.offering-item');
+            const dynamicImage = document.getElementById('dynamic-image');
+
+            // Define image mapping
+            const imageMap = {
+                'investment': {
+                    src: 'attached_assets/WhatsApp Image 2025-09-06 at 14.30.25_1757167898699.jpeg',
+                    alt: 'Investment Management'
+                },
+                'commodity': {
+                    src: 'attached_assets/WhatsApp Image 2025-09-06 at 14.25.49 (1)_1757167898700.jpeg',
+                    alt: 'Commodity Funding'
+                },
+                'collateral': {
+                    src: 'attached_assets/WhatsApp Image 2025-09-06 at 14.20.08 (1)_1757167898700.jpeg',
+                    alt: 'Collateral Lending'
+                },
+                'advisory': {
+                    src: 'attached_assets/WhatsApp Image 2025-09-06 at 14.14.22 (1)_1757167898700.jpeg',
+                    alt: 'Bespoke Advisory'
+                },
+                'wealth': {
+                    src: 'attached_assets/WhatsApp Image 2025-09-06 at 14.30.25_1757167898699.jpeg',
+                    alt: 'Wealth Preservation'
+                }
+            };
+
+            offeringItems.forEach((item) => {
+                item.addEventListener('click', function () {
+                    // Remove active class from all items
+                    offeringItems.forEach(i => i.classList.remove('active'));
+
+                    // Add active class to clicked item
+                    this.classList.add('active');
+
+                    // Get the offering type
+                    const offeringType = this.getAttribute('data-offering');
+
+                    // Change the image
+                    if (imageMap[offeringType] && dynamicImage) {
+                        dynamicImage.style.opacity = '0.5';
+
+                        setTimeout(() => {
+                            dynamicImage.src = imageMap[offeringType].src;
+                            dynamicImage.alt = imageMap[offeringType].alt;
+                            dynamicImage.style.opacity = '1';
+                        }, 250);
+                    }
+                });
+            });
+
+            // Product Details Toggle Functionality
+            window.toggleProductDetails = function (productType) {
+                const detailsElement = document.getElementById(`${productType}-details`);
+                const button = event.target.closest('button');
+                const icon = button.querySelector('i');
+
+                if (detailsElement.classList.contains('hidden')) {
+                    detailsElement.classList.remove('hidden');
+                    icon.classList.remove('fa-arrow-down');
+                    icon.classList.add('fa-arrow-up');
+                    button.innerHTML = button.innerHTML.replace('Learn More', 'Show Less');
+                } else {
+                    detailsElement.classList.add('hidden');
+                    icon.classList.remove('fa-arrow-up');
+                    icon.classList.add('fa-arrow-down');
+                    button.innerHTML = button.innerHTML.replace('Show Less', 'Learn More');
+                }
+            };
+
+            // FAQ Toggle Functionality
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', function () {
+                    const content = this.parentElement.querySelector('.faq-content');
+                    const chevron = this.querySelector('.fa-chevron-down');
+
+                    content.classList.toggle('hidden');
+                    chevron.classList.toggle('rotate-180');
+                });
+            });
+
+            // Animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            // Dropdown functionality
+            window.showDropdown = function(event) {
+                const dropdown = event.currentTarget.querySelector('.dropdown-menu');
+                if (dropdown) {
+                    dropdown.style.opacity = '1';
+                    dropdown.style.visibility = 'visible';
+                }
+            };
+
+            window.hideDropdown = function(event) {
+                const dropdown = event.currentTarget.querySelector('.dropdown-menu');
+                if (dropdown) {
+                    dropdown.style.opacity = '0';
+                    dropdown.style.visibility = 'hidden';
+                }
+            };
+
+            document.querySelectorAll('.fade-in, .service-card, .product-card').forEach(el => {
+                el.classList.add('fade-in');
+                observer.observe(el);
+            });
+
+            // Testimonial Slider Functionality
+            let currentTestimonialSlide = 0;
+            const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+            const testimonialTrack = document.querySelector('.testimonial-track');
+            const testimonialDots = document.querySelectorAll('.testimonial-dot');
+            const testimonialPrev = document.querySelector('.testimonial-prev');
+            const testimonialNext = document.querySelector('.testimonial-next');
+
+            function updateTestimonialSlider() {
+                // Move slider
+                const translateX = currentTestimonialSlide * -100;
+                testimonialTrack.style.transform = `translateX(${translateX}%)`;
+
+                // Update dots
+                testimonialDots.forEach((dot, index) => {
+                    if (index === currentTestimonialSlide) {
+                        dot.classList.add('bg-gold');
+                        dot.classList.remove('bg-gray-300');
+                    } else {
+                        dot.classList.add('bg-gray-300');
+                        dot.classList.remove('bg-gold');
+                    }
+                });
+
+                // Update navigation buttons
+                if (testimonialSlides.length > 1) {
+                    testimonialPrev.disabled = currentTestimonialSlide === 0;
+                    testimonialNext.disabled = currentTestimonialSlide === testimonialSlides.length - 1;
+                    
+                    if (currentTestimonialSlide === 0) {
+                        testimonialPrev.classList.add('opacity-50', 'cursor-not-allowed');
+                    } else {
+                        testimonialPrev.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }
+                    
+                    if (currentTestimonialSlide === testimonialSlides.length - 1) {
+                        testimonialNext.classList.add('opacity-50', 'cursor-not-allowed');
+                    } else {
+                        testimonialNext.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }
+                }
+            }
+
+            // Dot navigation
+            testimonialDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentTestimonialSlide = index;
+                    updateTestimonialSlider();
+                });
+            });
+
+            // Arrow navigation
+            if (testimonialPrev) {
+                testimonialPrev.addEventListener('click', () => {
+                    if (currentTestimonialSlide > 0) {
+                        currentTestimonialSlide--;
+                        updateTestimonialSlider();
+                    }
+                });
+            }
+
+            if (testimonialNext) {
+                testimonialNext.addEventListener('click', () => {
+                    if (currentTestimonialSlide < testimonialSlides.length - 1) {
+                        currentTestimonialSlide++;
+                        updateTestimonialSlider();
+                    }
+                });
+            }
+
+            // Initialize slider
+            updateTestimonialSlider();
+        });
+    </script>
+</body>
+
+</html>
